@@ -1306,7 +1306,67 @@
           note.textContent = 'Fecha fijada: ' + label + ', en el MIR Racing Villena Circuit. Que corra la voz por la nave.';
         });
 
+        // ---------- Parrilla en vivo desde la hoja de respuestas ----------
+        // La página que estaba en GitHub llevaba los 5 pilotos escritos
+        // a mano dentro del código, por eso David y Enri no salían aunque
+        // ya estaban en la hoja. Ahora, al cargar, lee el CSV público de
+        // la hoja y sustituye esa lista por las respuestas reales.
+        var CSV_URL = 'https://docs.google.com/spreadsheets/d/1tGPMblIoRWMTr4m9JBtRfrHULMP723k2J83JaISh77g/gviz/tq?tqx=out:csv&sheet=Respuestas%20de%20formulario%201';
+        function parseCSV(text) {
+          var rows = [], row = [], field = '', inQuotes = false;
+          for (var i = 0; i < text.length; i++) {
+            var c = text[i];
+            if (inQuotes) {
+              if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else { inQuotes = false; } }
+              else { field += c; }
+            } else if (c === '"') { inQuotes = true; }
+            else if (c === ',') { row.push(field); field = ''; }
+            else if (c === '\n' || c === '\r') {
+              if (c === '\r' && text[i + 1] === '\n') i++;
+              row.push(field); field = ''; rows.push(row); row = [];
+            } else { field += c; }
+          }
+          if (field !== '' || row.length) { row.push(field); rows.push(row); }
+          return rows;
+        }
+        function rowsToPilots(rows) {
+          var out = [];
+          rows.forEach(function (r) {
+            var name = (r[1] || '').trim();
+            if (!name || name === 'Nombre') return;
+            out.push({
+              dorsal: out.length + 1,
+              name: name,
+              section: (r[2] || '').trim() || 'Bornay',
+              level: (r[3] || '').trim() || 'Intermedio',
+              phrase: (r[4] || '').trim(),
+              challenge: (r[5] || '').trim()
+            });
+          });
+          return out;
+        }
+        function loadLivePilots() {
+          fetch(CSV_URL, { cache: 'no-store' }).then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+          }).then(function (text) {
+            var live = rowsToPilots(parseCSV(text));
+            if (!live.length) throw new Error('Hoja sin filas');
+            pilots = live;
+            render(false);
+            var names = live.map(function (p) { return p.name + ' (#' + p.dorsal + ')'; }).join(', ');
+            var shareLine = 'Ya hay ' + live.length + ' pilotos en la parrilla: ' + names + '. Faltan ' + Math.max(0, 7 - live.length) + ' para que haya Gran Premio. ¿Quién es el más rápido de Bornay? 🏆';
+            SHARE_TEXT = SHARE_TEXT.replace(/Ya hay \d+ pilotos en la parrilla:[^\n]*🏆/, shareLine);
+            document.getElementById('waShareTop').href = waLink(SHARE_TEXT);
+            document.getElementById('waShareBottom').href = waLink(SHARE_TEXT);
+            document.getElementById('shareMsg').textContent = SHARE_TEXT;
+          }).catch(function () {
+            // Si la hoja no carga, se quedan los pilotos guardados en la página.
+          });
+        }
+
         render(false);
+        loadLivePilots();
       })();
     </script>
   </body>
