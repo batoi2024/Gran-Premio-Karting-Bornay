@@ -293,10 +293,20 @@
          la imagen principal, para que los cochecitos se vean dando
          vueltas nada más entrar en la página ---------- */
       .hero-circuit {
-        margin: 0 auto 24px; max-width: 400px;
+        margin: 0 auto 24px; max-width: 500px;
         background: #000; border: 1px solid #3a3d42; border-radius: 12px;
         padding: 12px 14px 8px;
       }
+      /* Nombre en pequeñito sobre cada kart: pastilla oscura con el
+         borde del color del kart, dorsal en ese color y nombre en
+         blanco. La etiqueta no gira con el kart, para que se lea
+         siempre del derecho. */
+      .kart-name {
+        font-family: "Barlow Condensed", "Barlow", sans-serif;
+        font-size: 8.5px; font-weight: 700; letter-spacing: 0.04em;
+        fill: #fff; text-transform: uppercase;
+      }
+      .kart-label-bg { fill: rgba(10, 10, 12, 0.9); stroke-width: 1.1; }
       .hero-circuit-head {
         display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; justify-content: space-between;
         margin-bottom: 4px;
@@ -469,8 +479,6 @@
 
       footer { margin-top: 56px; }
       .foot-inner { padding: 22px 0 30px; color: var(--ink-soft); font-size: 0.94rem; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
-          .live-note { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 18px; }
-      .live-note b { color: var(--green); }
     </style>
   </head>
   <body>
@@ -481,8 +489,8 @@
       </div>
       <div class="wrap hero-body">
         <figure class="hero-circuit">
-            <div class="hero-circuit-head"><b>El circuito, en miniatura</b><span>1.500 m · Villena</span></div>
-            <svg id="miniTrack" viewBox="30 8 300 160" role="img" aria-label="El trazado real del MIR Racing Villena Circuit sobre fondo negro, con su forma verdadera vista desde el aire y cuatro karts pequeñitos de colores dando vueltas sin parar por dentro del trazado, cada uno a su velocidad y en sentido contrario a las agujas del reloj, como se circula en el circuito">
+            <div class="hero-circuit-head"><b>El circuito, en miniatura</b><span id="heroCircuitCount">5 pilotos en pista</span></div>
+            <svg id="miniTrack" viewBox="18 0 330 166" role="img" aria-label="El trazado real del MIR Racing Villena Circuit sobre fondo negro, con su forma verdadera vista desde el aire y un kart pequeñito por cada piloto apuntado al Gran Premio, cada uno con su dorsal y su nombre en pequeñito junto al kart, dando vueltas sin parar por dentro del trazado, cada uno a su velocidad y en sentido contrario a las agujas del reloj, como se circula en el circuito">
               <defs>
                 <!-- Trazado real del circuito, calcado de la pista verdadera
                      (recta de boxes abajo, eses del norte a la izquierda y
@@ -523,30 +531,17 @@
                 <rect x="-10" y="0" width="5" height="8" fill="#17181a" /><rect x="-5" y="0" width="5" height="8" fill="#f5f3ee" />
                 <rect x="0" y="0" width="5" height="8" fill="#17181a" /><rect x="5" y="0" width="5" height="8" fill="#f5f3ee" />
               </g>
-              <!-- Karts pequeñitos dando vueltas por el trazado real, por
-                   dentro de la línea, cada uno a una velocidad distinta y
-                   en sentido contrario a las agujas del reloj, que es como
-                   se circula en el MIR de Villena: el trazado está recorrido
-                   en ese sentido (recta de boxes hacia la derecha, curvón
-                   del sur subiendo y eses del norte hacia la izquierda). -->
-              <g>
-                <use href="#miniKart" x="-10" y="-7" width="20" height="14" color="#d92323" />
-                <animateMotion dur="6.4s" repeatCount="indefinite" rotate="auto"><mpath href="#trackPath" /></animateMotion>
-              </g>
-              <g>
-                <use href="#miniKart" x="-10" y="-7" width="20" height="14" color="#f0a500" />
-                <animateMotion dur="7.6s" begin="-2.6s" repeatCount="indefinite" rotate="auto"><mpath href="#trackPath" /></animateMotion>
-              </g>
-              <g>
-                <use href="#miniKart" x="-10" y="-7" width="20" height="14" color="#2f9e5f" />
-                <animateMotion dur="8.9s" begin="-5.1s" repeatCount="indefinite" rotate="auto"><mpath href="#trackPath" /></animateMotion>
-              </g>
-              <g>
-                <use href="#miniKart" x="-10" y="-7" width="20" height="14" color="#2f7fe0" />
-                <animateMotion dur="10.3s" begin="-1.4s" repeatCount="indefinite" rotate="auto"><mpath href="#trackPath" /></animateMotion>
-              </g>
+              <!-- Un kart por cada piloto apuntado, ni uno más ni uno
+                   menos: los genera el script desde la misma lista de
+                   pilotos que alimenta la parrilla, cada uno con su
+                   dorsal y su nombre en pequeñito junto al kart. Al
+                   apuntarse un piloto nuevo, su kart entra en pista
+                   automáticamente. Giran por dentro del trazado real,
+                   cada uno a su velocidad y en sentido contrario a las
+                   agujas del reloj, como se circula en el MIR. -->
+              <g id="trackKarts"></g>
             </svg>
-            <figcaption>El trazado real del MIR Racing Villena: cuatro karts pequeñitos dando vueltas por dentro, cada uno a su velocidad y en sentido contrario a las agujas del reloj, como se circula en el circuito.</figcaption>
+            <figcaption>El trazado real del MIR Racing Villena, con un kart por cada piloto apuntado y su nombre en pequeñito: cuando te apuntas, tu kart entra en pista con los demás.</figcaption>
           </figure>
         <span class="hero-where">Competición interna · Trabajadores de Bornay</span>
         <h1><span class="gp">Gran Premio <b>Karting</b></span>Bornay</h1>
@@ -674,7 +669,6 @@
           Cada compañero que se apunta aparece aquí al instante, con su dorsal por orden de llegada.
           Si tu nombre no está en esta parrilla, es que todavía vas a pie.
         </p>
-        <p class="live-note" id="liveNote">Cargando la parrilla desde la hoja de inscripciones…</p>
         <div class="empty-grid" id="emptyGrid">
           <div class="big">Nadie en la parrilla… todavía</div>
           <p>El dorsal nº 1 está libre y la pole espera dueño. Sé el primero y que los demás vengan detrás.</p>
@@ -896,21 +890,14 @@
       (function () {
         // Apuntados reales del formulario de inscripción, por orden de
         // llegada (dorsal = orden en la hoja de respuestas).
-        var FALLBACK_PILOTS = [
+        var pilots = [
           { dorsal: 1, name: 'Miguel Ángel Ruiz Navarro', section: 'Soldador Maq N°1', level: 'Intermedio', challenge: '', phrase: 'Aparta que me aburro' },
           { dorsal: 2, name: 'J.Beneyto.', section: 'Gente con chispa.', level: 'Intermedio', challenge: '', phrase: 'Solo vais a ver mi estela...' },
           { dorsal: 3, name: 'José Manuel Garcia', section: 'Mantenimiento', level: 'Principiante', challenge: '', phrase: '' },
           { dorsal: 4, name: 'Pua', section: 'Devanadora', level: 'Intermedio', challenge: 'Miguel y Nando', phrase: 'Que solo estoy' },
           { dorsal: 5, name: 'Fernando García Granero', section: 'Emp. Mtb1', level: 'Intermedio', challenge: 'Miguelito', phrase: 'Si esta todo bajo control es que no vas lo suficientemente rápido.' }
         ];
-        var pilots = FALLBACK_PILOTS.slice();
-        var CSV_URL = 'https://docs.google.com/spreadsheets/d/1tGPMblIoRWMTr4m9JBtRfrHULMP723k2J83JaISh77g/gviz/tq?tqx=out:csv&sheet=Respuestas%20de%20formulario%201';
-        var liveLoaded = false;
 
-        var miniTrack = document.getElementById('miniTrack');
-        if (miniTrack && miniTrack.pauseAnimations && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          miniTrack.pauseAnimations();
-        }
         var grid = document.getElementById('grid');
         var emptyGrid = document.getElementById('emptyGrid');
         var countEl = document.getElementById('pilotCount');
@@ -999,17 +986,172 @@
           }
         });
 
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          var mt = document.getElementById('miniTrack');
-          if (mt && mt.pauseAnimations) mt.pauseAnimations();
-        }
-
         function milestoneMsg(n) {
           if (n === 0) return 'La parrilla está vacía y el dorsal nº 1 sigue libre. El primero que se apunte sale desde la pole.';
           if (n < 7) return 'Ya hay ' + n + (n === 1 ? ' piloto' : ' pilotos') + '. Faltan ' + (7 - n) + ' para que el Gran Premio sea posible. A por ellos.';
           if (n < 10) return '¡Hay Gran Premio! Con ' + n + ' pilotos la competición ya es oficial. Faltan ' + (10 - n) + ' para el mínimo de fin de semana.';
           if (n < 20) return 'Mínimo de fin de semana cubierto con ' + n + ' pilotos. Faltan ' + (20 - n) + ' para quedarnos la pista en exclusiva.';
           return '¡Pista en exclusiva! ' + n + ' pilotos de Bornay y el circuito entero para nosotros. Esto ya es historia de la empresa.';
+        }
+
+        // ---------- Karts del minicircuito: uno por piloto apuntado ----------
+        // Nada de karts genéricos: se generan desde la misma lista
+        // `pilots` que alimenta la parrilla, así que hay exactamente
+        // tantos karts como participantes y, cuando un piloto nuevo se
+        // apunta (o la lista se actualiza con las respuestas del
+        // formulario), su kart con su nombre entra en pista solo.
+        var SVG_NS = 'http://www.w3.org/2000/svg';
+        var trackPathEl = document.getElementById('trackPath');
+        var trackKartsEl = document.getElementById('trackKarts');
+        var circuitCountEl = document.getElementById('heroCircuitCount');
+        var trackLen = trackPathEl && trackPathEl.getTotalLength ? trackPathEl.getTotalLength() : 0;
+        var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var KART_COLORS = ['#d92323', '#f0a500', '#2f9e5f', '#2f7fe0', '#9b4dca',
+                           '#ff6b35', '#e83e8c', '#12b5b0', '#8bc34a', '#f5f3ee'];
+        var kartRacers = [];
+        var kartAnimStarted = false;
+        var kartLastTs = null;
+
+        // Nombre cortito para la etiqueta: «Miguel Ángel», «José Manuel»,
+        // «Fernando», «Pua», «J.Beneyto». Dos palabras solo si caben.
+        function shortPilotName(name) {
+          var clean = String(name || '').trim().replace(/\.+$/, '');
+          var words = clean.split(/\s+/).filter(Boolean);
+          if (words.length >= 3 && (words[0] + ' ' + words[1]).length <= 12) {
+            return words[0] + ' ' + words[1];
+          }
+          return words[0] || clean;
+        }
+
+        function sizeKartLabel(racer) {
+          var w = 30;
+          try { w = racer.textEl.getComputedTextLength() + 12; } catch (e) {}
+          racer.labelHalf = w / 2;
+          racer.rectEl.setAttribute('x', -racer.labelHalf);
+          racer.rectEl.setAttribute('width', w);
+        }
+
+        function placeKartRacers() {
+          if (!trackLen) return;
+          kartRacers.forEach(function (r) {
+            var dist = (((r.offset % 1) + 1) % 1) * trackLen;
+            var pt = trackPathEl.getPointAtLength(dist);
+            var ahead = trackPathEl.getPointAtLength((dist + 2) % trackLen);
+            var angle = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180 / Math.PI;
+            r.kartEl.setAttribute('transform',
+              'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') rotate(' + angle.toFixed(1) + ')');
+            // La etiqueta va encima del kart y sin girar, para que el
+            // nombre se lea siempre del derecho; se ciñe a los bordes
+            // del lienzo para que no se salga por los lados.
+            var lx = Math.max(19 + r.labelHalf, Math.min(347 - r.labelHalf, pt.x));
+            r.labelEl.setAttribute('transform',
+              'translate(' + lx.toFixed(1) + ' ' + (pt.y - 15).toFixed(1) + ')');
+          });
+        }
+
+        function kartTick(ts) {
+          if (kartLastTs === null) kartLastTs = ts;
+          var dt = Math.min(0.05, (ts - kartLastTs) / 1000);
+          kartLastTs = ts;
+          kartRacers.forEach(function (r) { r.offset = (r.offset + dt / r.lapDur) % 1; });
+          placeKartRacers();
+          window.requestAnimationFrame(kartTick);
+        }
+
+        function renderTrackKarts() {
+          if (!trackKartsEl || !trackPathEl) return;
+          var n = pilots.length;
+          if (circuitCountEl) {
+            circuitCountEl.textContent = n === 0 ? '1.500 m · Villena'
+              : n + (n === 1 ? ' piloto en pista' : ' pilotos en pista');
+          }
+          // Los que ya estaban en pista conservan su sitio y su ritmo;
+          // el piloto nuevo entra por el hueco más grande del trazado.
+          var prev = {};
+          kartRacers.forEach(function (r) { prev[r.dorsal] = r; });
+          var taken = kartRacers.map(function (r) { return ((r.offset % 1) + 1) % 1; })
+                                 .sort(function (a, b) { return a - b; });
+          function freeOffset() {
+            if (!taken.length) return 0;
+            var sorted = taken.slice().sort(function (a, b) { return a - b; });
+            var bestGap = -1, bestAt = 0;
+            for (var i = 0; i < sorted.length; i++) {
+              var cur = sorted[i];
+              var next = sorted[(i + 1) % sorted.length] + (i === sorted.length - 1 ? 1 : 0);
+              if (next - cur > bestGap) { bestGap = next - cur; bestAt = (cur + next) / 2; }
+            }
+            return bestAt % 1;
+          }
+          while (trackKartsEl.firstChild) trackKartsEl.removeChild(trackKartsEl.firstChild);
+          var kartsLayer = document.createElementNS(SVG_NS, 'g');
+          var labelsLayer = document.createElementNS(SVG_NS, 'g');
+          trackKartsEl.appendChild(kartsLayer);
+          trackKartsEl.appendChild(labelsLayer);
+          kartRacers = pilots.map(function (p, i) {
+            var color = KART_COLORS[i % KART_COLORS.length];
+            var kartEl = document.createElementNS(SVG_NS, 'g');
+            var use = document.createElementNS(SVG_NS, 'use');
+            use.setAttribute('href', '#miniKart');
+            use.setAttribute('x', -10); use.setAttribute('y', -7);
+            use.setAttribute('width', 20); use.setAttribute('height', 14);
+            use.setAttribute('color', color);
+            kartEl.appendChild(use);
+            kartsLayer.appendChild(kartEl);
+
+            var labelEl = document.createElementNS(SVG_NS, 'g');
+            var rectEl = document.createElementNS(SVG_NS, 'rect');
+            rectEl.setAttribute('class', 'kart-label-bg');
+            rectEl.setAttribute('y', -5.5); rectEl.setAttribute('height', 11);
+            rectEl.setAttribute('rx', 5.5);
+            rectEl.setAttribute('stroke', color);
+            var textEl = document.createElementNS(SVG_NS, 'text');
+            textEl.setAttribute('class', 'kart-name');
+            textEl.setAttribute('text-anchor', 'middle');
+            textEl.setAttribute('y', 3);
+            var dorsalSpan = document.createElementNS(SVG_NS, 'tspan');
+            dorsalSpan.setAttribute('fill', color);
+            dorsalSpan.textContent = '#' + p.dorsal + ' ';
+            var nameSpan = document.createElementNS(SVG_NS, 'tspan');
+            nameSpan.textContent = shortPilotName(p.name);
+            textEl.appendChild(dorsalSpan);
+            textEl.appendChild(nameSpan);
+            labelEl.appendChild(rectEl);
+            labelEl.appendChild(textEl);
+            labelsLayer.appendChild(labelEl);
+
+            var old = prev[p.dorsal];
+            var racer = {
+              dorsal: p.dorsal,
+              kartEl: kartEl, labelEl: labelEl, rectEl: rectEl, textEl: textEl,
+              labelHalf: 20,
+              // Repartidos por todo el trazado al entrar; cada uno a su
+              // velocidad, así se adelantan unos a otros.
+              offset: old ? old.offset : (taken.length ? freeOffset() : i / Math.max(1, n)),
+              // Cada uno a su velocidad, con una excepción pedida por
+              // Miguel: Pua («Que solo estoy») es siempre el kart más
+              // lento de la pista, también cuando entren pilotos nuevos
+              // (los demás nunca pasan de 14,5 s por vuelta).
+              lapDur: String(p.name || '').trim().toLowerCase() === 'pua'
+                ? 17
+                : 10 + ((i * 1.7) % 4.5)
+            };
+            if (!old) taken.push(racer.offset);
+            sizeKartLabel(racer);
+            return racer;
+          });
+          placeKartRacers();
+          // Si la fuente llega después, las pastillas se reajustan al
+          // ancho verdadero del nombre.
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () {
+              kartRacers.forEach(sizeKartLabel);
+              placeKartRacers();
+            });
+          }
+          if (!reducedMotion && !kartAnimStarted && window.requestAnimationFrame) {
+            kartAnimStarted = true;
+            window.requestAnimationFrame(kartTick);
+          }
         }
 
         // Los apuntados en la pantalla principal: nombre, dorsal y frase
@@ -1082,6 +1224,7 @@
         }
 
         function render(animateLast) {
+          renderTrackKarts();
           renderHeroPilots();
           countEl.textContent = pilots.length;
           msgEl.textContent = milestoneMsg(pilots.length);
@@ -1127,20 +1270,25 @@
           ev.preventDefault();
           var name = document.getElementById('fName').value.trim();
           var section = document.getElementById('fSection').value.trim();
+          var level = document.getElementById('fLevel').value;
+          var challenge = document.getElementById('fChallenge').value.trim();
           var phrase = document.getElementById('fPhrase').value.trim();
           var err = document.getElementById('formError');
           if (!name || !section || !phrase) { err.classList.add('show'); return; }
           err.classList.remove('show');
-          // La inscripción oficial es el formulario de Google: solo ahí queda
-          // registrada y solo desde ahí la lee la parrilla. Este formulario de
-          // la página no guarda datos, así que no inventa un dorsal local.
+          var pilot = { dorsal: pilots.length + 1, name: name, section: section, level: level, challenge: challenge, phrase: phrase };
+          pilots.push(pilot);
+          render(true);
           var box = document.getElementById('successBox');
-          document.getElementById('successTitle').textContent = '¡' + name.split(' ')[0] + ', casi estás!';
+          document.getElementById('successTitle').textContent = '¡' + name.split(' ')[0] + ', ya estás en la parrilla!';
           document.getElementById('successText').textContent =
-            'Para que tu dorsal cuente y salgas en la parrilla, completa el formulario oficial de Google. Allí queda registrada tu inscripción y la parrilla de esta página se actualiza sola al recargar.';
-          var wa = document.getElementById('waAnnounce');
-          wa.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeJ-a9CUK_iYW1oMqBoaFYz5DTdODI2sxP0zxGUGmai2Cz77w/viewform';
-          wa.textContent = 'Ir al formulario oficial';
+            'Tu dorsal es el nº ' + pilot.dorsal + '. Ahora somos ' + pilots.length + (pilots.length === 1 ? ' piloto' : ' pilotos') +
+            '. Anúncialo en el grupo y que se apunten los demás: cuantos más seamos, más emocionante.';
+          var announce = '🏁 ¡Me acabo de apuntar al Gran Premio Karting Bornay! Salgo con el dorsal nº ' + pilot.dorsal +
+            ' (' + section + '). Mi frase de guerra: «' + phrase + '».' +
+            (challenge ? ' Y reto en público a ' + challenge + '.' : '') +
+            ' Ya somos ' + pilots.length + '. Faltan pilotos para llenar la parrilla: ¡apúntate tú también!';
+          document.getElementById('waAnnounce').href = waLink(announce);
           box.classList.add('show');
           box.scrollIntoView({ behavior: 'smooth', block: 'center' });
           ev.target.reset();
@@ -1158,85 +1306,7 @@
           note.textContent = 'Fecha fijada: ' + label + ', en el MIR Racing Villena Circuit. Que corra la voz por la nave.';
         });
 
-
-        function parseCSV(text) {
-          var rows = [], row = [], field = '', inQuotes = false;
-          for (var i = 0; i < text.length; i++) {
-            var c = text[i];
-            if (inQuotes) {
-              if (c === '"') {
-                if (text[i + 1] === '"') { field += '"'; i++; } else { inQuotes = false; }
-              } else { field += c; }
-            } else if (c === '"') { inQuotes = true; }
-            else if (c === ',') { row.push(field); field = ''; }
-            else if (c === '\n' || c === '\r') {
-              if (c === '\r' && text[i + 1] === '\n') i++;
-              row.push(field); field = ''; rows.push(row); row = [];
-            } else { field += c; }
-          }
-          if (field !== '' || row.length) { row.push(field); rows.push(row); }
-          return rows;
-        }
-
-        function rowsToPilots(rows) {
-          var out = [];
-          rows.forEach(function (r) {
-            var name = (r[1] || '').trim();
-            if (!name || name === 'Nombre') return;
-            out.push({
-              dorsal: out.length + 1,
-              name: name,
-              section: (r[2] || '').trim() || 'Bornay',
-              level: (r[3] || '').trim() || 'Intermedio',
-              phrase: (r[4] || '').trim(),
-              challenge: (r[5] || '').trim()
-            });
-          });
-          return out;
-        }
-
-        function setLiveNote(html) {
-          var el = document.getElementById('liveNote');
-          if (el) el.innerHTML = html;
-        }
-
-        function refreshShareTexts() {
-          var n = pilots.length;
-          var first = pilots[0] ? pilots[0].name : '';
-          var shareLine = n === 1
-            ? 'Ya hay 1 piloto en la parrilla: ' + first + ' sale con el dorsal nº 1. ¿Quién es el más rápido de Bornay? 🏆'
-            : 'Ya hay ' + n + ' pilotos en la parrilla. ¿Quién es el más rápido de Bornay? 🏆';
-          SHARE_TEXT = SHARE_TEXT.replace(/Ya hay \d+ piloto[s]? en la parrilla:[^\n]*🏆/, shareLine);
-          var propLine = 'Gracias por leerlo. Ya hay ' + n + (n === 1 ? ' piloto apuntado, con el dorsal nº 1.' : ' pilotos apuntados.');
-          PROPOSAL_TEXT = PROPOSAL_TEXT.replace(/Gracias por leerlo\. Ya hay \d+ piloto[s]? apuntado[^\n]*/, propLine);
-          document.getElementById('waShareTop').href = waLink(SHARE_TEXT);
-          document.getElementById('waShareBottom').href = waLink(SHARE_TEXT);
-          document.getElementById('shareMsg').textContent = SHARE_TEXT;
-          document.getElementById('proposalMsg').textContent = PROPOSAL_TEXT;
-          document.getElementById('mailProposal').href =
-            'mailto:?subject=' + encodeURIComponent('Propuesta: Gran Premio Bornay de karting') +
-            '&body=' + encodeURIComponent(PROPOSAL_TEXT);
-        }
-
-        function loadLivePilots() {
-          fetch(CSV_URL, { cache: 'no-store' }).then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.text();
-          }).then(function (text) {
-            var live = rowsToPilots(parseCSV(text));
-            if (!live.length) throw new Error('Hoja sin filas');
-            pilots = live; liveLoaded = true;
-            render(false);
-            refreshShareTexts();
-            var now = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-            setLiveNote('<b>Actualizado desde la hoja</b> · ' + live.length + (live.length === 1 ? ' piloto' : ' pilotos') + ' · última actualización ' + now + '. Apúntate en el formulario y recarga la página para verte en la parrilla.');
-          }).catch(function () {
-            setLiveNote('No se pudo cargar la parrilla en vivo; se muestran los últimos pilotos conocidos. Apúntate en el formulario oficial y recarga la página.');
-          });
-        }
-
         render(false);
-        loadLivePilots();
       })();
     </script>
   </body>
