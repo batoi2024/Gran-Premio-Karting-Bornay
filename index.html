@@ -471,6 +471,17 @@
       .vote-option .dnum { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 2.2rem; line-height: 1; }
       .vote-option .dmon { font-weight: 600; font-size: 0.92rem; color: var(--ink-soft); }
 
+
+      .vote-leader{background:var(--ink);color:#fff;border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
+      .vote-leader b{font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;text-transform:uppercase;letter-spacing:.03em}
+      .vote-bars{display:grid;gap:10px;margin-bottom:18px}
+      .vote-bar-row{background:var(--bg);border:2px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+      .vote-bar-row.leader{border-color:#e8a33d;background:#fff7e8}
+      .vote-bar-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+      .vote-bar-track{height:14px;background:#e8e2d6;border-radius:999px;overflow:hidden;margin-top:8px}
+      .vote-bar-fill{height:100%;background:#c8102e;border-radius:999px;min-width:0}
+      .vote-bar-row.leader .vote-bar-fill{background:#e8a33d}
+      .vote-badge{background:#e8a33d;color:#231600;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700;text-transform:uppercase}
       /* ---------- Organización ---------- */
       .org-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
       .org-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
@@ -736,26 +747,20 @@
       <section id="votacion">
         <div class="sec-head"><span class="tag">Votación oficial</span><h2>Vota la fecha</h2></div>
         <p class="sec-intro">
-          La fecha se elige en el formulario de Google de la votación: ahí es donde tu voto queda
-          registrado y guardado. Son días de vacaciones, del 24 de diciembre al 7 de enero, sin festivos:
-          quedan fuera el 25 de diciembre, el 1 y el 6 de enero.
+          Ahora puedes marcar <strong>varios días</strong>: en el formulario señala todos los que te
+          vienen bien y al final nos quedamos con el día más votado. Son días de vacaciones, del
+          24 de diciembre al 7 de enero, sin festivos: quedan fuera el 25 de diciembre, el 1 y el 6 de enero.
         </p>
         <div class="form-card">
-          <div class="vote-dates" aria-label="Las 7 fechas a votar">
-            <div class="vote-option"><span class="dow">Domingo</span><span class="dnum">27</span><span class="dmon">diciembre 2026</span></div>
-            <div class="vote-option"><span class="dow">Lunes</span><span class="dnum">28</span><span class="dmon">diciembre 2026</span></div>
-            <div class="vote-option"><span class="dow">Martes</span><span class="dnum">29</span><span class="dmon">diciembre 2026</span></div>
-            <div class="vote-option"><span class="dow">Miércoles</span><span class="dnum">30</span><span class="dmon">diciembre 2026</span></div>
-            <div class="vote-option"><span class="dow">Sábado</span><span class="dnum">2</span><span class="dmon">enero 2027</span></div>
-            <div class="vote-option"><span class="dow">Domingo</span><span class="dnum">3</span><span class="dmon">enero 2027</span></div>
-            <div class="vote-option"><span class="dow">Lunes</span><span class="dnum">4</span><span class="dmon">enero 2027</span></div>
-          </div>
+          <div class="vote-leader" id="voteLeader"></div>
+          <div class="vote-bars" id="voteBars" aria-label="Resultado de la votación por fecha"></div>
           <p style="color:var(--ink-soft); margin: 0 0 18px; max-width: 640px;">
-            En el formulario pones tu nombre, eliges una de estas 7 fechas y, si quieres, dejas
-            otra fecha o un comentario. Hasta que no envías el formulario, el voto no queda registrado.
+            En el formulario pones tu nombre y marcas todos los días que puedas. Si ya votaste
+            cuando solo se podía elegir uno, vuelve a votar marcando todos tus días.
+            Hasta que no envías el formulario, el voto no queda registrado.
           </p>
           <div class="form-actions" style="margin-top: 0;">
-            <a class="btn btn-red" href="https://docs.google.com/forms/d/e/1FAIpQLScpaLYD6iJzFbKnnGFU-V6f1uriFC23fxsGt4rjC3arHZmHew/viewform" target="_blank" rel="noopener">Vota la fecha en el formulario</a>
+            <a class="btn btn-red" href="https://docs.google.com/forms/d/e/1FAIpQLScpaLYD6iJzFbKnnGFU-V6f1uriFC23fxsGt4rjC3arHZmHew/viewform" target="_blank" rel="noopener">Vota tus días en el formulario</a>
             <span style="color:var(--ink-soft)">Tu voto queda guardado en el formulario de Google.</span>
           </div>
         </div>
@@ -1368,6 +1373,39 @@
         render(false);
         loadLivePilots();
       })();
-    </script>
+    
+        // ===== Votación de fecha: actualizar estos números cuando entren votos nuevos =====
+        const VOTE_TOTAL_VOTERS = 4;
+        const VOTE_COUNTS = [
+          { label: 'Domingo 27 de diciembre de 2026', votes: 2 },
+          { label: 'Lunes 28 de diciembre de 2026', votes: 0 },
+          { label: 'Martes 29 de diciembre de 2026', votes: 0 },
+          { label: 'Miércoles 30 de diciembre de 2026', votes: 0 },
+          { label: 'Sábado 2 de enero de 2027', votes: 2 },
+          { label: 'Domingo 3 de enero de 2027', votes: 0 },
+          { label: 'Lunes 4 de enero de 2027', votes: 0 }
+        ];
+        (function renderVotes(){
+          const sorted=[...VOTE_COUNTS].sort((a,b)=>b.votes-a.votes);
+          const max=sorted.length?sorted[0].votes:0;
+          const leaders=sorted.filter(d=>d.votes===max&&max>0);
+          const leaderEl=document.getElementById('voteLeader');
+          if(leaderEl){
+            leaderEl.innerHTML = leaders.length>1
+              ? '<b>Empate en cabeza</b><br>'+leaders.map(d=>d.label).join(' · ')+' — '+max+' votos cada uno de '+VOTE_TOTAL_VOTERS+' votantes.'
+              : leaders.length===1
+                ? '<b>Día más votado</b><br>'+leaders[0].label+' — '+max+' votos de '+VOTE_TOTAL_VOTERS+' votantes.'
+                : '<b>Aún sin votos</b><br>Marca tus días en el formulario.';
+          }
+          const bars=document.getElementById('voteBars');
+          if(bars){
+            bars.innerHTML=sorted.map(d=>{
+              const pct=VOTE_TOTAL_VOTERS?Math.round(d.votes/VOTE_TOTAL_VOTERS*100):0;
+              const isLeader=max>0&&d.votes===max;
+              return '<div class="vote-bar-row'+(isLeader?' leader':'')+'"><div class="vote-bar-head"><span>'+d.label+(isLeader?' <span class="vote-badge">Más votado</span>':'')+'</span><span>'+d.votes+' voto'+(d.votes===1?'':'s')+' · '+pct+'%</span></div><div class="vote-bar-track"><div class="vote-bar-fill" style="width:'+pct+'%"></div></div></div>';
+            }).join('');
+          }
+        })();
+</script>
   </body>
 </html>
