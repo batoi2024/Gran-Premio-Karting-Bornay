@@ -980,6 +980,13 @@
         .leader-time { grid-column: 2; }
         .leader-gap { text-align: left; }
       }
+      .official-times { margin-bottom: 16px; }
+      .official-times .times-empty { border-color: var(--line); color: var(--ink-soft); }
+      .official-times .times-empty b { color: var(--ink); }
+      .official-sub { font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.08em; color: var(--red);
+        font-size: 1.05rem; margin: 18px 0 4px; }
+      .official-sub:first-of-type { margin-top: 6px; }
 
       footer { margin-top: 56px; }
       .foot-inner { padding: 22px 0 30px; color: var(--ink-soft); font-size: 0.94rem; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
@@ -1077,14 +1084,14 @@
           </div>
           <div class="rc-card">
             <div class="rc-lab" id="countdownLab">Cuenta atrás provisional</div>
-            <div class="rc-big" id="countdownDate" style="font-size:clamp(1.35rem,4vw,1.8rem)">Primera fecha posible: domingo 27 de diciembre</div>
+            <div class="rc-big" id="countdownDate" style="font-size:clamp(1.35rem,4vw,1.8rem)">Va ganando: domingo 27 de diciembre</div>
             <div class="countdown" aria-live="off">
               <div class="cd-cell"><b id="cdDays">–</b><span>días</span></div>
               <div class="cd-cell"><b id="cdHours">–</b><span>horas</span></div>
               <div class="cd-cell"><b id="cdMins">–</b><span>min</span></div>
               <div class="cd-cell"><b id="cdSecs">–</b><span>seg</span></div>
             </div>
-            <p class="rc-note" id="countdownNote">Cuenta atrás provisional a la primera fecha posible: domingo 27 de diciembre. Fecha aún en votación: empate entre el 27 de diciembre y el 2 de enero. ¡Vota tus días!</p>
+            <p class="rc-note" id="countdownNote">Cuenta atrás provisional al día más votado por ahora: domingo 27 de diciembre (3 votos de 5 votantes). La fecha sigue sin cerrarse y puede cambiar con los votos que faltan. ¡Vota tus días!</p>
           </div>
         </div>
 
@@ -1354,21 +1361,23 @@
 
         <!-- Así va la votación: una barra por fecha con los votos que
              lleva, ordenadas de más a menos votada y con la fecha en
-             cabeza destacada. Los votos de partida son los del
-             formulario a 12 de diciembre de 2026: 4 votos, con empate
-             entre el domingo 27 de diciembre y el sábado 2 de enero. -->
+             cabeza destacada. Se lee en vivo de la hoja de respuestas
+             del formulario, contando solo la última respuesta de cada
+             nombre; los valores de partida son los conocidos al
+             publicar (5 votantes: 27 dic 3, 2 ene 2, 4 ene 1) por si
+             la hoja no carga. -->
         <div class="vote-results" aria-label="Resultado de la votación de fechas">
           <div class="vote-results-head">
-            <h3 id="voteResultsTitle">Así va la votación · <span class="n">4 votos</span></h3>
+            <h3 id="voteResultsTitle">Así va la votación · <span class="n">5 votos</span></h3>
             <div class="vote-sort" role="group" aria-label="Ordenar las fechas">
               <button type="button" id="voteSortVotes" aria-pressed="true">Más votadas primero</button>
               <button type="button" id="voteSortDate" aria-pressed="false">Por fecha</button>
             </div>
           </div>
           <div class="vote-leader" id="voteLeader" aria-live="polite">
-            <span class="lab">Empate en cabeza</span>
-            <strong>Domingo 27 de diciembre</strong> y <strong>sábado 2 de enero</strong>,
-            con 2 votos cada uno. El siguiente voto puede desempatar.
+            <span class="lab">El día más votado</span>
+            <strong>Domingo 27 de diciembre</strong>, con 3 votos.
+            Va ganando, pero la fecha sigue sin cerrarse: faltan votos por entrar.
           </div>
           <div class="vote-rows" id="voteRows"></div>
         </div>
@@ -1384,6 +1393,8 @@
           <p class="vote-note">
             Esto es una prueba en esta pantalla para ver cómo quedaría: tu voto oficial se
             registra en el formulario de Google, marcando allí todos los días que puedas.
+            Las barras de arriba se actualizan solas con las respuestas del formulario y,
+            si votas otra vez, cuenta solo tu última respuesta.
           </p>
           <ol class="vote-how">
             <li><span class="step">1</span><span><strong>Marca todos tus días posibles.</strong> Si puedes el 27, el 28 y el 2, marcas los tres.</span></li>
@@ -1606,13 +1617,13 @@
         </div>
         <p class="sec-intro">
           Villena ya está cerrada como primera carrera. Marca <strong>todos los circuitos que te
-          apetezcan</strong> para las siguientes —también Alacant, por si entra de reserva— y la
-          clasificación se ordena al momento con tu voto.
+          apetezcan</strong> para las siguientes —también Alacant, por si entra de reserva—.
+          El recuento de cada circuito se actualiza solo con los votos del formulario.
         </p>
         <div class="gform-callout">
           <div>
             <h3>Voto oficial de circuitos</h3>
-            <p>El voto que cuenta es el del formulario oficial: ahí tu voto queda guardado para todos y organización lo suma al resto. La prueba de abajo sirve para ver cómo quedaría el orden.</p>
+            <p>El voto que cuenta es el del formulario oficial: ahí tu voto queda guardado para todos y el recuento de abajo se actualiza solo con las respuestas (si votas otra vez, cuenta tu última respuesta). La prueba de abajo sirve para ver cómo quedaría el orden con tu voto.</p>
           </div>
           <a class="btn btn-form" href="https://docs.google.com/forms/d/e/1FAIpQLSedggCjKJPK2rDs3VEnx0o3b2Qxcc6CN9zryxwa4uaJrqYFkA/viewform" target="_blank" rel="noopener">Votar circuitos en el formulario</a>
         </div>
@@ -1630,13 +1641,13 @@
           <div class="circuit-vote-grid" id="circuitVoteGrid" aria-label="Marca los próximos circuitos que te apetecen"></div>
           <div class="vote-order" id="circuitVoteOrder" aria-live="polite">
             <span class="lab">Orden propuesto</span>
-            <span id="circuitVoteOrderText">Todavía sin votos en esta pantalla: el orden de arriba sale de la valoración de cada pista. Marca tus circuitos y mira cómo se reordena.</span>
+            <span id="circuitVoteOrderText">Todavía sin votos registrados en el formulario: el orden propuesto sale de la valoración de cada pista. Vota en el formulario y el recuento aparecerá aquí.</span>
           </div>
           <p class="vote-pick-summary" id="circuitVoteSummary" aria-live="polite">Todavía no has marcado ningún circuito.</p>
           <p class="vote-note">
-            Esto es una prueba para ver el orden al momento: en esta pantalla se ve tu voto
-            durante la visita. Para que cuente, vota en el formulario oficial de arriba, donde
-            el voto queda guardado para todos; si quieres, anuncia también tu voto al grupo por WhatsApp.
+            Esto es una prueba para ver el orden al momento: en esta pantalla se suma tu voto
+            durante la visita. Para que cuente, vota en el formulario oficial de arriba; el
+            recuento se actualizará solo con tu respuesta. Si quieres, anúncialo también al grupo por WhatsApp.
           </p>
           <div class="form-actions" style="margin-top:0;">
             <a class="btn btn-wa" id="circuitVoteWa" href="#" target="_blank" rel="noopener">Enviar mi voto por WhatsApp</a>
@@ -1658,9 +1669,15 @@
         <div class="gform-callout">
           <div>
             <h3>Registro oficial de tiempos</h3>
-            <p>Los tiempos que cuentan son los del formulario oficial: ahí quedan guardados para todos y organización los suma a la clasificación. El panel de abajo sirve para calcular tu mejor vuelta y tu media al momento.</p>
+            <p>Los tiempos que cuentan son los del formulario oficial: ahí quedan guardados para todos y aparecen solos en el registro de abajo. El panel de vueltas sirve para calcular tu mejor vuelta y tu media al momento.</p>
           </div>
           <a class="btn btn-form" href="https://docs.google.com/forms/d/e/1FAIpQLScltY5Jhjj3_ZIHeHJuAwFBXmESacdXgnkbLDCUuzGK0uc1hQ/viewform" target="_blank" rel="noopener">Registrar tiempos en el formulario</a>
+        </div>
+
+        <div class="leader-card official-times" aria-label="Tiempos registrados en el formulario oficial">
+          <h3 id="officialTimesTitle">Registro oficial de tiempos</h3>
+          <p>Lo registrado en el formulario oficial, tal cual entra: mejor vuelta por piloto y circuito y todos los registros. Se actualiza solo con cada respuesta nueva.</p>
+          <div id="officialTimes"></div>
         </div>
 
         <div class="times-grid" id="pilotTimesGrid" aria-label="Apartado de tiempos de cada piloto"></div>
@@ -1735,7 +1752,7 @@
 
         <div class="leader-card">
           <h3>Mejores vueltas del campeonato</h3>
-          <p>La mejor vuelta de cada piloto entre todos los circuitos registrados en esta pantalla, ordenada de más rápida a más lenta. Sin tiempos registrados todavía, la tabla espera a la primera carrera.</p>
+          <p>La mejor vuelta de cada piloto entre los tiempos del registro oficial y los calculados en esta pantalla, ordenada de más rápida a más lenta. Sin tiempos registrados todavía, la tabla espera a la primera carrera.</p>
           <div id="timesLeaderboard"></div>
         </div>
       </section>
@@ -1848,7 +1865,7 @@
           '',
           'Ya hay 8 pilotos en la parrilla: Miguel Ángel Ruiz Navarro (#1), J.Beneyto. (#2), José Manuel Garcia (#3), Pua (#4), Fernando García Granero (#5), David (#6), Enri (#7) y Visen (#8). ¡Ya hay Gran Premio y faltan solo 2 para el mínimo de fin de semana! ¿Quién es el más rápido de Bornay? 🏆',
           '',
-          'La fecha se vota en su formulario y ya no hay que elegir un solo día: marca todos los días que te vienen bien (domingo 27, lunes 28, martes 29 y miércoles 30 de diciembre, y sábado 2, domingo 3 y lunes 4 de enero) y gana el día más votado. Ahora mismo hay empate en cabeza entre el domingo 27 de diciembre y el sábado 2 de enero, con 2 votos cada uno.',
+          'La fecha se vota en su formulario y ya no hay que elegir un solo día: marca todos los días que te vienen bien (domingo 27, lunes 28, martes 29 y miércoles 30 de diciembre, y sábado 2, domingo 3 y lunes 4 de enero) y gana el día más votado. Ahora mismo va ganando el domingo 27 de diciembre con 3 votos, frente a 2 del sábado 2 de enero, pero la fecha sigue sin cerrarse.',
           '',
           'En la página tienes también el chat de pilotos, el campeonato de 5 circuitos (Villena primero y luego Orihuela, La Vila, Elche y Finestrat, con Alacant de reserva), la votación de los próximos circuitos y el apartado de tiempos de cada piloto para registrar sus vueltas.',
           '',
@@ -2322,12 +2339,17 @@
         if (porraNameEl) porraNameEl.addEventListener('input', updatePorra);
 
         // ---------- Cuenta atrás provisional ----------
-        // La fecha aún está en votación (empate entre el 27 de diciembre
-        // y el 2 de enero), así que la cuenta atrás apunta a la primera
-        // fecha posible y se presenta como provisional, nunca como
-        // fecha cerrada, salvo que organización fije una fecha abajo.
+        // La fecha aún está en votación: va ganando el 27 de diciembre
+        // (3 votos de 5 votantes), pero sigue sin cerrarse. La cuenta
+        // atrás apunta al día más votado por ahora y se presenta como
+        // provisional, nunca como fecha cerrada, salvo que organización
+        // fije una fecha abajo. Al leer la votación en vivo, el día en
+        // cabeza y la nota se actualizan solos.
         var countdownTarget = new Date(2026, 11, 27, 0, 0, 0);
         var countdownFixed = false;
+        var countdownProvisionalNote = 'Cuenta atrás provisional al día más votado por ahora: ' +
+          'domingo 27 de diciembre (3 votos de 5 votantes). La fecha sigue sin cerrarse ' +
+          'y puede cambiar con los votos que faltan. ¡Vota tus días!';
         function tickCountdown() {
           var diff = countdownTarget.getTime() - Date.now();
           var dEl = document.getElementById('cdDays');
@@ -2339,7 +2361,7 @@
             document.getElementById('cdSecs').textContent = '0';
             document.getElementById('countdownNote').textContent = countdownFixed
               ? '¡Ya es el día! Casco puesto y a la pista.'
-              : 'Cuenta atrás provisional a la primera fecha posible: domingo 27 de diciembre. Fecha aún en votación: empate entre el 27 de diciembre y el 2 de enero. ¡Vota tus días!';
+              : countdownProvisionalNote;
             return;
           }
           var secs = Math.floor(diff / 1000);
@@ -2514,22 +2536,22 @@
         });
 
         // ---------- Votación de fecha: varios días por persona ----------
-        // Votos del formulario a 12 de diciembre de 2026: 4 personas han
-        // votado, 2 por el domingo 27 de diciembre y 2 por el sábado 2
-        // de enero. Con el nuevo sistema cada persona marca todos los
-        // días que puede y cada día marcado suma un voto en su barra;
-        // la clasificación se ordena de más a menos votada y la fecha
-        // en cabeza queda destacada, así se filtra hasta el día ganador.
+        // Se lee en vivo de la hoja de respuestas del formulario (ver
+        // «Datos en vivo» al final), contando solo la última respuesta
+        // de cada nombre. Valores de partida, por si la hoja no carga:
+        // 5 votantes, con el domingo 27 de diciembre en cabeza (3
+        // votos), el sábado 2 de enero con 2 y el lunes 4 con 1. La
+        // fecha sigue sin cerrarse.
         var DATE_VOTES = [
-          { id: '2026-12-27', dow: 'Domingo',   dnum: 27, mon: 'diciembre 2026', label: 'Domingo 27 de diciembre', votes: 2 },
+          { id: '2026-12-27', dow: 'Domingo',   dnum: 27, mon: 'diciembre 2026', label: 'Domingo 27 de diciembre', votes: 3 },
           { id: '2026-12-28', dow: 'Lunes',     dnum: 28, mon: 'diciembre 2026', label: 'Lunes 28 de diciembre', votes: 0 },
           { id: '2026-12-29', dow: 'Martes',    dnum: 29, mon: 'diciembre 2026', label: 'Martes 29 de diciembre', votes: 0 },
           { id: '2026-12-30', dow: 'Miércoles', dnum: 30, mon: 'diciembre 2026', label: 'Miércoles 30 de diciembre', votes: 0 },
           { id: '2027-01-02', dow: 'Sábado',    dnum: 2,  mon: 'enero 2027',     label: 'Sábado 2 de enero', votes: 2 },
           { id: '2027-01-03', dow: 'Domingo',   dnum: 3,  mon: 'enero 2027',     label: 'Domingo 3 de enero', votes: 0 },
-          { id: '2027-01-04', dow: 'Lunes',     dnum: 4,  mon: 'enero 2027',     label: 'Lunes 4 de enero', votes: 0 }
+          { id: '2027-01-04', dow: 'Lunes',     dnum: 4,  mon: 'enero 2027',     label: 'Lunes 4 de enero', votes: 1 }
         ];
-        var VOTERS_SO_FAR = 4;
+        var VOTERS_SO_FAR = 5;
         var voteSelected = {};      // días marcados en la prueba
         var voteSortByVotes = true; // más votadas primero, o por fecha
         var voteRowsEl = document.getElementById('voteRows');
@@ -2592,7 +2614,8 @@
 
           voteLeaderEl.innerHTML = '';
           var lab = document.createElement('span'); lab.className = 'lab';
-          lab.textContent = leaders.length > 1 ? 'Empate en cabeza' : 'El día más votado';
+          lab.textContent = leaders.length > 1 ? 'Empate en cabeza'
+            : leaders.length ? 'El día más votado' : 'Todavía sin votos';
           voteLeaderEl.appendChild(lab);
           leaders.forEach(function (r, i) {
             if (i > 0) voteLeaderEl.appendChild(document.createTextNode(i === leaders.length - 1 ? ' y ' : ', '));
@@ -2600,11 +2623,42 @@
             strong.textContent = r.d.label;
             voteLeaderEl.appendChild(strong);
           });
-          voteLeaderEl.appendChild(document.createTextNode(
-            ', con ' + maxVotes + (maxVotes === 1 ? ' voto' : ' votos') +
-            (leaders.length > 1 ? ' cada uno.' : '.') +
-            (simulating ? ' Ese sería el día del Gran Premio si la votación cerrara así.'
-                        : leaders.length > 1 ? ' El siguiente voto puede desempatar.' : '')));
+          voteLeaderEl.appendChild(document.createTextNode(leaders.length
+            ? ', con ' + maxVotes + (maxVotes === 1 ? ' voto' : ' votos') +
+              (leaders.length > 1 ? ' cada uno.' : '.') +
+              (simulating ? ' Ese sería el día del Gran Premio si la votación cerrara así.'
+                          : leaders.length > 1 ? ' El siguiente voto puede desempatar.'
+                          : ' Va ganando, pero la fecha sigue sin cerrarse: faltan votos por entrar.')
+            : 'Marca tus días en el formulario y las barras empezarán a moverse.'));
+
+          // La cuenta atrás provisional sigue al día más votado real
+          // (sin la prueba de esta pantalla), sin darlo por decidido.
+          if (!countdownFixed) {
+            var realMax = Math.max.apply(null, DATE_VOTES.map(function (d) { return d.votes; }));
+            var realLeaders = DATE_VOTES.filter(function (d) { return d.votes === realMax && realMax > 0; });
+            var head = realLeaders[0] || DATE_VOTES[0];
+            var hp = head.id.split('-');
+            countdownTarget = new Date(parseInt(hp[0], 10), parseInt(hp[1], 10) - 1, parseInt(hp[2], 10));
+            document.getElementById('countdownLab').textContent = 'Cuenta atrás provisional';
+            document.getElementById('countdownDate').textContent = !realLeaders.length
+              ? 'Primera fecha posible: ' + head.label.toLowerCase()
+              : realLeaders.length > 1
+              ? 'Empate en cabeza: ' + realLeaders.map(function (d) { return d.label.toLowerCase(); }).join(' y ')
+              : 'Va ganando: ' + head.label.toLowerCase();
+            countdownProvisionalNote = !realLeaders.length
+              ? 'Cuenta atrás provisional a la primera fecha posible: ' + head.label.toLowerCase() +
+                '. La fecha sigue sin cerrarse: vota tus días en el formulario.'
+              : realLeaders.length > 1
+              ? 'Cuenta atrás provisional a la primera fecha en cabeza: ' + head.label.toLowerCase() +
+                '. Fecha aún en votación, con empate a ' + realMax + (realMax === 1 ? ' voto' : ' votos') +
+                ' de ' + VOTERS_SO_FAR + (VOTERS_SO_FAR === 1 ? ' votante' : ' votantes') + '. ¡Vota tus días!'
+              : 'Cuenta atrás provisional al día más votado por ahora: ' + head.label.toLowerCase() +
+                ' (' + realMax + (realMax === 1 ? ' voto' : ' votos') + ' de ' + VOTERS_SO_FAR +
+                (VOTERS_SO_FAR === 1 ? ' votante' : ' votantes') + '). La fecha sigue sin cerrarse ' +
+                'y puede cambiar con los votos que faltan. ¡Vota tus días!';
+            document.getElementById('countdownNote').textContent = countdownProvisionalNote;
+            tickCountdown();
+          }
 
           voteRowsEl.innerHTML = '';
           sorted.forEach(function (r) {
@@ -2625,7 +2679,7 @@
             count.appendChild(document.createTextNode(String(r.votes)));
             var pct = document.createElement('span');
             pct.textContent = ' ' + (r.votes === 1 ? 'voto' : 'votos') + ' · ' +
-              Math.round(r.votes / voters * 100) + '% puede ese día';
+              (voters ? Math.round(r.votes / voters * 100) : 0) + '% puede ese día';
             count.appendChild(pct);
             row.appendChild(date); row.appendChild(bar); row.appendChild(count);
             if (isLeader) {
@@ -2693,7 +2747,7 @@
         var chatWaEl = document.getElementById('chatWa');
         var chatMessages = [
           { system: true, name: 'Dirección de carrera', text: 'Bienvenidos al chat del Gran Premio Karting Bornay. Aquí se habla entre los pilotos apuntados: la fecha, los retos y el pique sano antes de llegar a Villena.' },
-          { system: true, name: 'Dirección de carrera', text: 'Ya somos 8 en la parrilla y faltan solo 2 para los 10. La votación de fecha va empatada entre el 27 de diciembre y el 2 de enero: contad aquí qué día os viene mejor.' }
+          { system: true, name: 'Dirección de carrera', text: 'Ya somos 8 en la parrilla y faltan solo 2 para los 10. En la votación de fecha va ganando el 27 de diciembre (3 votos frente a 2 del 2 de enero), pero aún no está cerrada: contad aquí qué día os viene mejor.' }
         ];
 
         function chatInitials(name) {
@@ -2907,9 +2961,11 @@
 
         // ---------- Campeonato: votación de próximos circuitos ----------
         // Villena es la primera carrera y no se vota. Se votan los
-        // circuitos siguientes (y la reserva): cada uno marcado suma un
-        // voto en esta pantalla y el voto se envía por WhatsApp al grupo
-        // para que organización lo cuente de verdad.
+        // circuitos siguientes (y la reserva). El recuento se lee en
+        // vivo de la hoja de respuestas del formulario, contando solo
+        // la última respuesta de cada nombre (ver «Datos en vivo» al
+        // final); marcar circuitos aquí es una prueba que se suma en
+        // esta pantalla para ver cómo quedaría el orden.
         var NEXT_CIRCUITS = [
           { id: 'orihuela', race: 'Carrera 2 propuesta', name: 'OrioKart · Orihuela', meta: '4,6 ★ · puente y túnel · ≈98 km · desde 25 €' },
           { id: 'lavila', race: 'Carrera 3 propuesta', name: 'Karting La Vila · Villajoyosa', meta: '4,6 ★ · 1.050 m · ≈57 km · 50–65 € · exclusiva con 10' },
@@ -2923,6 +2979,9 @@
           finestrat: 'Karting Finestrat', alacant: 'Karting Alacant'
         };
         var circuitVoteSelected = {};
+        var circuitLiveVotes = {};   // votos reales del formulario, por circuito
+        NEXT_CIRCUITS.forEach(function (c) { circuitLiveVotes[c.id] = 0; });
+        var circuitLiveVoters = 0;   // personas que han votado en el formulario
         var circuitVoteGrid = document.getElementById('circuitVoteGrid');
         var circuitVoteWho = document.getElementById('circuitVoteWho');
         var circuitVoteNameWrap = document.getElementById('circuitVoteNameWrap');
@@ -2953,36 +3012,58 @@
         function renderCircuitVote() {
           if (!circuitVoteGrid) return;
           var picked = circuitVoteIds();
+          function totalVotes(c) {
+            return (circuitLiveVotes[c.id] || 0) + (circuitVoteSelected[c.id] ? 1 : 0);
+          }
+          var maxVotes = Math.max.apply(null, NEXT_CIRCUITS.map(totalVotes).concat([0]));
           NEXT_CIRCUITS.forEach(function (c) {
             var btn = circuitVoteButtons[c.id];
             if (!btn) return;
-            var votes = circuitVoteSelected[c.id] ? 1 : 0;
-            btn.classList.toggle('selected', !!votes);
-            btn.setAttribute('aria-pressed', votes ? 'true' : 'false');
+            var votes = totalVotes(c);
+            btn.classList.toggle('selected', !!circuitVoteSelected[c.id]);
+            btn.setAttribute('aria-pressed', circuitVoteSelected[c.id] ? 'true' : 'false');
             btn.querySelector('.cv-count').textContent =
-              votes + (votes === 1 ? ' voto en esta pantalla' : ' votos en esta pantalla');
-            btn.querySelector('.cv-fill').style.width = votes ? '100%' : '0%';
+              votes + (votes === 1 ? ' voto' : ' votos') +
+              (circuitVoteSelected[c.id] ? ' (con tu prueba)' : '') +
+              (circuitLiveVoters
+                ? ' · ' + circuitLiveVoters + (circuitLiveVoters === 1 ? ' votante' : ' votantes') + ' en el formulario'
+                : '');
+            btn.querySelector('.cv-fill').style.width =
+              (maxVotes > 0 ? votes / maxVotes * 100 : 0) + '%';
           });
-          if (!picked.length) {
+          var ordered = NEXT_CIRCUITS.map(function (c, i) { return { c: c, i: i }; })
+            .sort(function (a, b) {
+              return totalVotes(b.c) - totalVotes(a.c) || a.i - b.i;
+            }).map(function (x) { return x.c; });
+          function orderText() {
+            return '1 Villena (fija) → ' + ordered.map(function (c, i) {
+              return (i + 2) + ' ' + c.name.split(' · ')[0] +
+                ' (' + totalVotes(c) + (totalVotes(c) === 1 ? ' voto' : ' votos') +
+                (circuitVoteSelected[c.id] ? ' ✓' : '') + ')';
+            }).join(' → ') + '.';
+          }
+          if (!picked.length && !circuitLiveVoters) {
             circuitVoteSummary.textContent = 'Todavía no has marcado ningún circuito.';
-            circuitVoteOrderText.textContent = 'Todavía sin votos en esta pantalla: el orden de arriba sale de la valoración de cada pista. Marca tus circuitos y mira cómo se reordena.';
-          } else {
-            var ordered = NEXT_CIRCUITS.slice().sort(function (a, b) {
-              return (circuitVoteSelected[b.id] ? 1 : 0) - (circuitVoteSelected[a.id] ? 1 : 0);
-            });
+            circuitVoteOrderText.textContent = 'Todavía sin votos registrados en el formulario: el orden propuesto sale de la valoración de cada pista. Vota en el formulario y el recuento aparecerá aquí.';
+          } else if (!picked.length) {
+            circuitVoteSummary.textContent = 'Todavía no has marcado ningún circuito.';
             circuitVoteOrderText.textContent =
-              '1 Villena (fija) → ' + ordered.map(function (c, i) {
-                return (i + 2) + ' ' + c.name.split(' · ')[0] +
-                  (circuitVoteSelected[c.id] ? ' ✓' : '');
-              }).join(' → ') +
-              '. Los marcados con ✓ llevan tu voto; al contar los votos del grupo, los más votados ocupan las primeras carreras.';
+              'Con los votos del formulario (' + circuitLiveVoters +
+              (circuitLiveVoters === 1 ? ' votante' : ' votantes') + '): ' + orderText() +
+              ' Los más votados ocupan las primeras carreras tras Villena.';
+          } else {
+            circuitVoteOrderText.textContent =
+              (circuitLiveVoters
+                ? 'Así quedaría sumando tu prueba a los votos del formulario: '
+                : 'Así quedaría con tu voto: ') + orderText() +
+              ' Los marcados con ✓ llevan tu voto; al contar los votos del grupo, los más votados ocupan las primeras carreras.';
             circuitVoteSummary.innerHTML = '';
             circuitVoteSummary.appendChild(document.createTextNode('Has marcado '));
             var n = document.createElement('span'); n.className = 'n';
             n.textContent = picked.length + (picked.length === 1 ? ' circuito' : ' circuitos');
             circuitVoteSummary.appendChild(n);
             circuitVoteSummary.appendChild(document.createTextNode(
-              '. Envía el voto por WhatsApp para que organización lo cuente.'));
+              '. Vota en el formulario oficial para que cuente; el recuento se actualizará solo.'));
           }
           circuitVoteReset.hidden = !picked.length;
           var who = circuitVoteIdentity();
@@ -3048,9 +3129,11 @@
         // ---------- Tiempos por piloto ----------
         // Apartado propio para cada piloto: vueltas con circuito, sesión,
         // fecha, kart, posición y notas. Se calculan mejor vuelta, media,
-        // regularidad y diferencias. Lo registrado se ve en esta pantalla
-        // durante la visita; para guardarlo, WhatsApp o CSV.
+        // regularidad y diferencias. Además, el registro oficial se lee
+        // en vivo de la hoja de respuestas del formulario de tiempos
+        // (ver «Datos en vivo» al final) y se muestra tal cual entra.
         var lapRecords = []; // {id, dorsal, circuit, session, date, kart, position, notes, ms}
+        var officialTimes = []; // {pilot, circuitId, circuitLabel, date, bestMs, bestRaw, laps, position, kart, notes}
         var lapSeq = 0;
         var timesPilotEl = document.getElementById('timesPilot');
         var timesCircuitEl = document.getElementById('timesCircuit');
@@ -3090,6 +3173,92 @@
           if (!ms) return 'mejor vuelta';
           return '+' + (ms / 1000).toFixed(3) + ' s';
         }
+        function normPersonName(name) {
+          return String(name || '').trim().toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/\s+/g, ' ').replace(/\.+$/, '');
+        }
+        function officialForPilot(p) {
+          var pn = normPersonName(p.name);
+          return officialTimes.filter(function (r) {
+            var rn = normPersonName(r.pilot);
+            return rn && (rn === pn || pn.indexOf(rn + ' ') === 0 || rn.indexOf(pn + ' ') === 0);
+          });
+        }
+        function officialMetaText(r) {
+          var bits = [r.circuitLabel];
+          if (r.date) bits.push(r.date);
+          if (r.laps) bits.push(r.laps + (String(r.laps) === '1' ? ' vuelta completada' : ' vueltas completadas'));
+          if (r.position) bits.push('posición ' + r.position + 'º');
+          if (r.kart) bits.push('kart ' + r.kart);
+          if (r.notes) bits.push(r.notes);
+          return bits.join(' · ');
+        }
+        function renderOfficialTimes() {
+          var box = document.getElementById('officialTimes');
+          var title = document.getElementById('officialTimesTitle');
+          if (!box) return;
+          if (title) {
+            title.textContent = 'Registro oficial de tiempos' + (officialTimes.length
+              ? ' · ' + officialTimes.length + (officialTimes.length === 1 ? ' registro' : ' registros')
+              : '');
+          }
+          box.innerHTML = '';
+          if (!officialTimes.length) {
+            var empty = document.createElement('div'); empty.className = 'times-empty';
+            var eb = document.createElement('b'); eb.textContent = 'Todavía no hay tiempos registrados';
+            empty.appendChild(eb);
+            empty.appendChild(document.createTextNode(
+              'Cuando un piloto registre su mejor vuelta en el formulario oficial, aparecerá ' +
+              'aquí con su circuito, fecha, kart y posición. La tabla espera a la primera carrera.'));
+            box.appendChild(empty);
+            return;
+          }
+          function officialRow(pos, r, gapText) {
+            var row = document.createElement('div');
+            row.className = 'leader-row' + (pos === 1 ? ' p1' : '');
+            var posEl = document.createElement('span'); posEl.className = 'leader-pos'; posEl.textContent = pos;
+            var who = document.createElement('div');
+            var nm = document.createElement('div'); nm.className = 'leader-name'; nm.textContent = r.pilot;
+            var mt = document.createElement('div'); mt.className = 'leader-meta'; mt.textContent = officialMetaText(r);
+            who.appendChild(nm); who.appendChild(mt);
+            var tm = document.createElement('div'); tm.className = 'leader-time';
+            tm.textContent = r.bestMs !== null && r.bestMs !== undefined ? fmtLap(r.bestMs) : (r.bestRaw || '—');
+            if (gapText) {
+              var gp = document.createElement('span'); gp.className = 'leader-gap'; gp.textContent = gapText;
+              tm.appendChild(gp);
+            }
+            row.appendChild(posEl); row.appendChild(who); row.appendChild(tm);
+            return row;
+          }
+          // Mejor vuelta por piloto y circuito.
+          var bestByKey = {};
+          officialTimes.forEach(function (r) {
+            var key = normPersonName(r.pilot) + '|' + normPersonName(r.circuitLabel);
+            var cur = bestByKey[key];
+            if (!cur || (r.bestMs !== null && (cur.bestMs === null || r.bestMs < cur.bestMs))) {
+              bestByKey[key] = r;
+            }
+          });
+          var bests = Object.keys(bestByKey).map(function (k) { return bestByKey[k]; })
+            .sort(function (a, b) {
+              if (a.bestMs === null) return 1;
+              if (b.bestMs === null) return -1;
+              return a.bestMs - b.bestMs;
+            });
+          var sub1 = document.createElement('div'); sub1.className = 'official-sub';
+          sub1.textContent = 'Mejor vuelta por piloto y circuito';
+          box.appendChild(sub1);
+          bests.forEach(function (r, i) {
+            box.appendChild(officialRow(i + 1, r, i === 0 ? 'mejor vuelta registrada' : ''));
+          });
+          var sub2 = document.createElement('div'); sub2.className = 'official-sub';
+          sub2.textContent = 'Todos los registros';
+          box.appendChild(sub2);
+          officialTimes.forEach(function (r, i) {
+            box.appendChild(officialRow(i + 1, r, ''));
+          });
+        }
         function pilotLaps(dorsal) {
           return lapRecords.filter(function (r) { return String(r.dorsal) === String(dorsal); });
         }
@@ -3128,6 +3297,7 @@
         function renderTimes() {
           var gridEl = document.getElementById('pilotTimesGrid');
           if (!gridEl || !timesPilotEl) return;
+          renderOfficialTimes();
           var active = selectedTimesPilot();
 
           // Tarjeta-apartado de cada piloto.
@@ -3136,6 +3306,12 @@
             var laps = pilotLaps(p.dorsal);
             var best = laps.length ? Math.min.apply(null, laps.map(function (r) { return r.ms; })) : null;
             var bestRec = laps.filter(function (r) { return r.ms === best; })[0];
+            var offRecs = officialForPilot(p).filter(function (r) { return r.bestMs !== null; });
+            var offBest = offRecs.length
+              ? Math.min.apply(null, offRecs.map(function (r) { return r.bestMs; })) : null;
+            var offBestRec = offRecs.filter(function (r) { return r.bestMs === offBest; })[0];
+            var shownBest = best === null ? offBest
+              : (offBest === null ? best : Math.min(best, offBest));
             var card = document.createElement('button');
             card.type = 'button';
             card.className = 'pilot-times' + (active && p.dorsal === active.dorsal ? ' active' : '');
@@ -3147,12 +3323,16 @@
             var bt = document.createElement('span'); bt.className = 'pt-best';
             var btLab = document.createElement('small'); btLab.textContent = 'Mejor vuelta';
             bt.appendChild(btLab);
-            bt.appendChild(document.createTextNode(best !== null ? fmtLap(best) : 'Sin tiempos'));
+            bt.appendChild(document.createTextNode(shownBest !== null ? fmtLap(shownBest) : 'Sin tiempos'));
             var lp = document.createElement('span'); lp.className = 'pt-laps';
             lp.textContent = laps.length
               ? laps.length + (laps.length === 1 ? ' vuelta' : ' vueltas') + ' · ' +
-                (CIRCUIT_NAMES[bestRec.circuit] || bestRec.circuit)
-              : 'Toca para registrar sus vueltas';
+                (CIRCUIT_NAMES[bestRec.circuit] || bestRec.circuit) +
+                (offRecs.length ? ' · ' + offRecs.length + ' registro oficial' + (offRecs.length === 1 ? '' : 'es') : '')
+              : offRecs.length
+                ? offRecs.length + (offRecs.length === 1 ? ' registro oficial' : ' registros oficiales') +
+                  ' · ' + offBestRec.circuitLabel
+                : 'Toca para registrar sus vueltas';
             card.appendChild(dor); card.appendChild(nm); card.appendChild(mt);
             card.appendChild(bt); card.appendChild(lp);
             card.addEventListener('click', function () {
@@ -3241,10 +3421,16 @@
           board.innerHTML = '';
           var ranked = pilots.map(function (p) {
             var pl = pilotLaps(p.dorsal);
-            if (!pl.length) return null;
-            var b = Math.min.apply(null, pl.map(function (r) { return r.ms; }));
-            var rec = pl.filter(function (r) { return r.ms === b; })[0];
-            return { p: p, best: b, rec: rec, laps: pl.length };
+            var off = officialForPilot(p).filter(function (r) { return r.bestMs !== null; });
+            if (!pl.length && !off.length) return null;
+            var localBest = pl.length ? Math.min.apply(null, pl.map(function (r) { return r.ms; })) : null;
+            var offBest = off.length ? Math.min.apply(null, off.map(function (r) { return r.bestMs; })) : null;
+            if (offBest !== null && (localBest === null || offBest < localBest)) {
+              var orec = off.filter(function (r) { return r.bestMs === offBest; })[0];
+              return { p: p, best: offBest, official: orec, laps: pl.length };
+            }
+            var rec = pl.filter(function (r) { return r.ms === localBest; })[0];
+            return { p: p, best: localBest, rec: rec, laps: pl.length };
           }).filter(Boolean).sort(function (a, b) { return a.best - b.best; });
           if (!ranked.length) {
             var none = document.createElement('div'); none.className = 'times-empty';
@@ -3253,7 +3439,7 @@
             nb.textContent = 'La tabla espera a la primera carrera';
             none.appendChild(nb);
             none.appendChild(document.createTextNode(
-              'Registra las vueltas de cada piloto arriba y aquí saldrá quién tiene la mejor vuelta del campeonato.'));
+              'Cuando entren tiempos en el registro oficial, o calcules vueltas arriba, aquí saldrá quién tiene la mejor vuelta del campeonato.'));
             board.appendChild(none);
           } else {
             var leaderBest = ranked[0].best;
@@ -3265,8 +3451,11 @@
               var nm2 = document.createElement('div'); nm2.className = 'leader-name';
               nm2.textContent = '#' + r.p.dorsal + ' ' + r.p.name;
               var mt2 = document.createElement('div'); mt2.className = 'leader-meta';
-              mt2.textContent = (CIRCUIT_NAMES[r.rec.circuit] || r.rec.circuit) + ' · ' +
-                r.rec.session + ' · ' + r.laps + (r.laps === 1 ? ' vuelta' : ' vueltas');
+              mt2.textContent = r.official
+                ? r.official.circuitLabel + ' · registro oficial' +
+                  (r.official.date ? ' · ' + r.official.date : '')
+                : (CIRCUIT_NAMES[r.rec.circuit] || r.rec.circuit) + ' · ' +
+                  r.rec.session + ' · ' + r.laps + (r.laps === 1 ? ' vuelta' : ' vueltas');
               who.appendChild(nm2); who.appendChild(mt2);
               var tm = document.createElement('div'); tm.className = 'leader-time';
               tm.textContent = fmtLap(r.best);
@@ -3430,61 +3619,225 @@
           });
         }
 
+        // ---------- Datos en vivo desde las hojas de respuestas ----------
+        // Las cuatro hojas están compartidas como «cualquiera con el
+        // enlace / lector» y se leen vía CSV gviz, pestaña «Respuestas
+        // de formulario 1», sin caché: inscripciones (parrilla),
+        // votación de fecha, votación de circuitos y registro de
+        // tiempos. En las votaciones cuenta solo la última respuesta
+        // de cada nombre, así que re-votar no duplica. Si una hoja
+        // falla al cargar, se queda el último dato conocido (los
+        // valores de partida) y la página no se rompe. Se vuelve a
+        // leer cada dos minutos y solo se repinta lo que ha cambiado.
+        var SHEETS = {
+          signups: '1tGPMblIoRWMTr4m9JBtRfrHULMP723k2J83JaISh77g',
+          dateVotes: '12xekL6b26pWJXXlWae4gMnj-IYD4i87UZOcyYO6_FwI',
+          circuitVotes: '1K_Z2n_JX-YqN27-oB6OzMEdTT6QkhMUS1QH4tN-ErKQ',
+          times: '1T3qHDMZcMZEnF0wEAwxqX25Vqy5OdkjsDJS6owCJ7po'
+        };
+        var liveSigs = {};
 
-        // ---------- Parrilla en vivo desde la hoja de respuestas ----------
-        var CSV_URL = 'https://docs.google.com/spreadsheets/d/1tGPMblIoRWMTr4m9JBtRfrHULMP723k2J83JaISh77g/gviz/tq?tqx=out:csv&sheet=Respuestas%20de%20formulario%201';
-        function parseCSV(text) {
-          var rows = [], row = [], field = '', inQuotes = false;
-          for (var i = 0; i < text.length; i++) {
-            var c = text[i];
+        function parseCsv(text) {
+          var rows = [], row = [], field = '', inQuotes = false, i, ch;
+          text = String(text || '').replace(/^\ufeff/, '');
+          for (i = 0; i < text.length; i++) {
+            ch = text.charAt(i);
             if (inQuotes) {
-              if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else { inQuotes = false; } }
-              else { field += c; }
-            } else if (c === '"') { inQuotes = true; }
-            else if (c === ',') { row.push(field); field = ''; }
-            else if (c === '\n' || c === '\r') {
-              if (c === '\r' && text[i + 1] === '\n') i++;
-              row.push(field); field = ''; rows.push(row); row = [];
-            } else { field += c; }
+              if (ch === '"') {
+                if (text.charAt(i + 1) === '"') { field += '"'; i++; }
+                else inQuotes = false;
+              } else field += ch;
+            } else if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(field); field = '';
+            } else if (ch === '\n' || ch === '\r') {
+              if (ch === '\r' && text.charAt(i + 1) === '\n') i++;
+              row.push(field); field = '';
+              rows.push(row); row = [];
+            } else field += ch;
           }
           if (field !== '' || row.length) { row.push(field); rows.push(row); }
-          return rows;
-        }
-        function rowsToPilots(rows) {
-          var out = [];
-          rows.forEach(function (r) {
-            var name = (r[1] || '').trim();
-            if (!name || name === 'Nombre') return;
-            out.push({ dorsal: out.length + 1, name: name,
-              section: (r[2] || '').trim() || 'Bornay',
-              level: (r[3] || '').trim() || 'Intermedio',
-              phrase: (r[4] || '').trim(), challenge: (r[5] || '').trim() });
+          return rows.filter(function (r) {
+            return r.some(function (c) { return String(c).trim() !== ''; });
           });
-          return out;
         }
-        function loadLivePilots() {
-          fetch(CSV_URL, { cache: 'no-store' }).then(function (res) {
+        function fetchSheet(id) {
+          var url = 'https://docs.google.com/spreadsheets/d/' + id +
+            '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('Respuestas de formulario 1');
+          return fetch(url, { cache: 'no-store' }).then(function (res) {
             if (!res.ok) throw new Error('HTTP ' + res.status);
             return res.text();
           }).then(function (text) {
-            var live = rowsToPilots(parseCSV(text));
-            if (!live.length) throw new Error('Hoja sin filas');
-            pilots = live;
-            render(false);
-            if (typeof renderTimes === 'function') renderTimes();
-            var names = live.map(function (p) { return p.name + ' (#' + p.dorsal + ')'; }).join(', ');
-            var shareLine = 'Ya hay ' + live.length + ' pilotos en la parrilla: ' + names + '. Faltan ' + Math.max(0, 10 - live.length) + ' para los 10 del fin de semana. ¿Quién es el más rápido de Bornay? 🏆';
-            if (typeof SHARE_TEXT === 'string') {
-              SHARE_TEXT = SHARE_TEXT.replace(/Ya hay \d+ pilotos en la parrilla:[^\n]*🏆/, shareLine);
-              var t = document.getElementById('waShareTop'); if (t && typeof waLink === 'function') t.href = waLink(SHARE_TEXT);
-              var b = document.getElementById('waShareBottom'); if (b && typeof waLink === 'function') b.href = waLink(SHARE_TEXT);
-              var m = document.getElementById('shareMsg'); if (m) m.textContent = SHARE_TEXT;
+            var rows = parseCsv(text);
+            if (!rows.length) throw new Error('Hoja vacía');
+            return { headers: rows[0], rows: rows.slice(1) };
+          });
+        }
+        function colIndex(headers, needles, fallback) {
+          var norm = headers.map(function (h) { return normPersonName(h); });
+          for (var n = 0; n < needles.length; n++) {
+            for (var i = 0; i < norm.length; i++) {
+              if (norm[i].indexOf(needles[n]) !== -1) return i;
             }
-          }).catch(function () {});
+          }
+          return fallback;
+        }
+        function cellOf(row, idx) {
+          return idx >= 0 && row[idx] !== undefined ? String(row[idx]).trim() : '';
+        }
+        // Última respuesta de cada nombre: las filas llegan en orden de
+        // envío, así que la última pisa a las anteriores.
+        function lastByName(rows, nameIdx) {
+          var byName = {}, order = [];
+          rows.forEach(function (row) {
+            var key = normPersonName(cellOf(row, nameIdx));
+            if (!key) return;
+            if (!byName[key]) order.push(key);
+            byName[key] = row;
+          });
+          return order.map(function (k) { return byName[k]; });
+        }
+        function circuitIdFromText(text) {
+          var t = normPersonName(text);
+          if (t.indexOf('orihuela') !== -1 || t.indexOf('oriokart') !== -1) return 'orihuela';
+          if (t.indexOf('la vila') !== -1 || t.indexOf('villajoyosa') !== -1) return 'lavila';
+          if (t.indexOf('elche') !== -1) return 'elche';
+          if (t.indexOf('finestrat') !== -1) return 'finestrat';
+          if (t.indexOf('alacant') !== -1 || t.indexOf('alicante') !== -1) return 'alacant';
+          if (t.indexOf('villena') !== -1) return 'villena';
+          return null;
+        }
+        function parseOfficialLapMs(raw) {
+          var s = String(raw || '').trim();
+          var h = s.match(/^(\d+):(\d{1,2}):(\d{1,2})(?:[.,](\d{1,3}))?$/);
+          if (h) {
+            return ((parseInt(h[1], 10) * 3600 + parseInt(h[2], 10) * 60 +
+              parseInt(h[3], 10)) * 1000) +
+              (h[4] ? parseInt((h[4] + '000').slice(0, 3), 10) : 0);
+          }
+          return parseLapMs(s);
+        }
+        function liveChanged(key, value) {
+          var sig = JSON.stringify(value);
+          if (liveSigs[key] === sig) return false;
+          liveSigs[key] = sig;
+          return true;
+        }
+
+        function applySignups(sheet) {
+          var iName = colIndex(sheet.headers, ['nombre'], 1);
+          var iSection = colIndex(sheet.headers, ['seccion'], 2);
+          var iLevel = colIndex(sheet.headers, ['nivel'], 3);
+          var iPhrase = colIndex(sheet.headers, ['frase'], 4);
+          var iChallenge = colIndex(sheet.headers, ['retas', 'reto'], 5);
+          var list = sheet.rows.map(function (row) {
+            var challenge = cellOf(row, iChallenge);
+            // «A Miguel y Nando» se pinta como «A por Miguel y Nando».
+            if (/^a\s+(?!por\s)/i.test(challenge)) challenge = challenge.replace(/^a\s+/i, '');
+            return {
+              name: cellOf(row, iName),
+              section: cellOf(row, iSection),
+              level: cellOf(row, iLevel),
+              phrase: cellOf(row, iPhrase),
+              challenge: challenge
+            };
+          }).filter(function (p) { return p.name; })
+            .map(function (p, i) {
+              p.dorsal = i + 1; // dorsal = orden de llegada en la hoja
+              return p;
+            });
+          if (list.length && liveChanged('signups', list)) {
+            pilots = list;
+            render(false);
+          }
+        }
+        function applyDateVotes(sheet) {
+          var iName = colIndex(sheet.headers, ['nombre'], 1);
+          var iDays = colIndex(sheet.headers, ['dias', 'dia'], 2);
+          var voters = lastByName(sheet.rows, iName);
+          var counts = DATE_VOTES.map(function () { return 0; });
+          voters.forEach(function (row) {
+            var days = normPersonName(cellOf(row, iDays));
+            DATE_VOTES.forEach(function (d, i) {
+              var needle = d.dnum + ' de ' + d.mon.split(' ')[0];
+              if (days.indexOf(needle) !== -1) counts[i]++;
+            });
+          });
+          var data = { voters: voters.length, counts: counts };
+          if (liveChanged('dateVotes', data)) {
+            DATE_VOTES.forEach(function (d, i) { d.votes = counts[i]; });
+            VOTERS_SO_FAR = voters.length;
+            renderVoteResults();
+          }
+        }
+        function applyCircuitVotes(sheet) {
+          var iName = colIndex(sheet.headers, ['nombre'], 1);
+          var iCircuits = colIndex(sheet.headers, ['circuitos', 'circuito'], 2);
+          var voters = lastByName(sheet.rows, iName);
+          var counts = {};
+          NEXT_CIRCUITS.forEach(function (c) { counts[c.id] = 0; });
+          voters.forEach(function (row) {
+            var text = cellOf(row, iCircuits);
+            NEXT_CIRCUITS.forEach(function (c) {
+              // Cada circuito marcado en la respuesta suma un voto.
+              var parts = text.split(',');
+              var hit = parts.some(function (part) {
+                return circuitIdFromText(part) === c.id;
+              }) || circuitIdFromText(text) === c.id;
+              if (hit) counts[c.id]++;
+            });
+          });
+          var data = { voters: voters.length, counts: counts };
+          if (liveChanged('circuitVotes', data)) {
+            circuitLiveVotes = counts;
+            circuitLiveVoters = voters.length;
+            renderCircuitVote();
+          }
+        }
+        function applyTimes(sheet) {
+          var iPilot = colIndex(sheet.headers, ['piloto'], 1);
+          var iCircuit = colIndex(sheet.headers, ['circuito'], 2);
+          var iDate = colIndex(sheet.headers, ['fecha'], 3);
+          var iBest = colIndex(sheet.headers, ['mejor vuelta', 'vuelta'], 4);
+          var iLaps = colIndex(sheet.headers, ['vueltas completadas', 'vueltas'], 5);
+          var iPosition = colIndex(sheet.headers, ['posicion'], 6);
+          var iKart = colIndex(sheet.headers, ['kart'], 7);
+          var iNotes = colIndex(sheet.headers, ['notas', 'nota'], 8);
+          var records = sheet.rows.map(function (row) {
+            var circuitRaw = cellOf(row, iCircuit);
+            var circuitId = circuitIdFromText(circuitRaw);
+            var bestRaw = cellOf(row, iBest);
+            return {
+              pilot: cellOf(row, iPilot),
+              circuitId: circuitId,
+              circuitLabel: circuitId && CIRCUIT_NAMES[circuitId]
+                ? CIRCUIT_NAMES[circuitId] : (circuitRaw || 'Circuito sin indicar'),
+              date: cellOf(row, iDate),
+              bestMs: parseOfficialLapMs(bestRaw),
+              bestRaw: bestRaw,
+              laps: cellOf(row, iLaps),
+              position: cellOf(row, iPosition),
+              kart: cellOf(row, iKart),
+              notes: cellOf(row, iNotes)
+            };
+          }).filter(function (r) { return r.pilot || r.bestRaw; });
+          if (liveChanged('times', records)) {
+            officialTimes = records;
+            renderTimes();
+          }
+        }
+        function loadLiveSheets() {
+          if (!window.fetch) return;
+          fetchSheet(SHEETS.signups).then(applySignups).catch(function () {});
+          fetchSheet(SHEETS.dateVotes).then(applyDateVotes).catch(function () {});
+          fetchSheet(SHEETS.circuitVotes).then(applyCircuitVotes).catch(function () {});
+          fetchSheet(SHEETS.times).then(applyTimes).catch(function () {});
         }
 
         render(false);
-        loadLivePilots();
+        loadLiveSheets();
+        window.setInterval(loadLiveSheets, 120000);
       })();
     </script>
   </body>
